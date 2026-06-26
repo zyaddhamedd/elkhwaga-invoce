@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاسلاميه للدهانات - فاتورة جديدة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Login Screen -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-lock"></i>
+                <h1>تسجيل الدخول</h1>
+                <p>الاسلاميه للدهانات</p>
+            </div>
+            
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" placeholder="أدخل اسم المستخدم" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                </div>
+
+                <div class="login-error" id="login-error" style="display: none;">
+                    بيانات غير صحيحة! حاول مرة أخرى
+                </div>
+                
+                <button type="submit" class="btn-login">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app-container" id="screen-app" style="display: none;">
+        <!-- Header Section (Navy) -->
+        <header class="invoice-header">
+            <div class="header-top">
+                <button id="logout-btn" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> خروج
+                </button>
+            </div>
+            <div class="header-main">
+                <div class="store-info">
+                    <h1>الاسلاميه للدهانات</h1>
+                    <p class="invoice-meta">
+                        #<span id="invoice-number">2601-3598</span>
+                        <span class="separator">.</span>
+                        <span id="invoice-date">2026/1/30</span>
+                    </p>
+                    <div class="client-info-row">
+                        <input type="text" id="client-name" placeholder="اسم العميل (اختياري)"
+                            class="client-name-input">
+                    </div>
+                </div>
+                <div class="logo-box">
+                    <img src="jotun_logo.png" alt="Logo">
+                </div>
+            </div>
+            <div class="accent-bar"></div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <section class="items-section">
+                <div class="section-title">
+                    <h2>بنود الفاتورة</h2>
+                </div>
+
+                <!-- Items Table Header -->
+                <div class="items-table-header">
+                    <div class="col-no">#</div>
+                    <div class="col-name">البند</div>
+                    <div class="col-qty">العدد</div>
+                    <div class="col-price">السعر</div>
+                    <div class="col-total">الإجمالي</div>
+                </div>
+
+                <div id="items-list" class="items-list">
+                    <!-- Dynamic Item Rows -->
+                </div>
+
+                <button id="add-item-btn" class="btn-add-item">
+                    <i class="fa-solid fa-plus"></i> إضافة بند
+                </button>
+            </section>
+
+            <!-- Summary Box -->
+            <section class="summary-card">
+                <div class="summary-line">
+                    <span class="label">المجموع الفرعي</span>
+                    <span class="value" id="subtotal-display">0.00</span>
+                </div>
+                <div class="summary-line">
+                    <span class="label">الخصم (%)</span>
+                    <input type="number" id="discount-input" placeholder="0" class="discount-input" min="0" max="100">
+                </div>
+                <div class="divider"></div>
+                <div class="total-line">
+                    <span class="label">الإجمالي الصافي</span>
+                    <span class="total-value-box" id="net-total-display">0.00</span>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer Actions -->
+        <footer class="footer-actions">
+            <button id="save-btn" class="btn-primary">
+                <i class="fa-solid fa-save"></i> حفظ الفاتورة
+            </button>
+            <div class="footer-secondary">
+                <button id="history-btn" class="btn-secondary">
+                    <i class="fa-solid fa-clock-rotate-left"></i> السجل
+                </button>
+                <button id="pdf-btn" class="btn-dark">
+                    PDF <i class="fa-solid fa-file-pdf"></i>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Hidden Print Layer (Premium Modern Design) -->
+    <div id="print-app" class="print-container">
+        <!-- PDF Header - Premium Design -->
+        <header class="pdf-header-premium">
+            <!-- Branding Section -->
+            <div class="pdf-header-branding">
+                <div class="pdf-logo-container">
+                    <img src="logo_new.jpg" alt="الإسلامية للدهانات" class="pdf-logo-main">
+                </div>
+                <div class="pdf-company-details">
+                    <h1 class="pdf-company-name">الإسلامية للدهانات</h1>
+                    <p class="pdf-company-tagline">للمقاولات والتوريدات التجارية</p>
+                    <p class="pdf-company-year">EST. 1992</p>
+                </div>
+            </div>
+            
+            <!-- Invoice Type Badge -->
+            <div class="pdf-invoice-type-badge">
+                <span>فاتورة مبيعات</span>
+            </div>
+        </header>
+
+        <!-- Invoice Header Info Card -->
+        <section class="pdf-header-info">
+            <div class="pdf-info-row">
+                <div class="pdf-info-item">
+                    <span class="pdf-info-label">اسم العميل</span>
+                    <span class="pdf-info-value" id="pdf-client-name">--</span>
+                </div>
+                <div class="pdf-info-item">
+                    <span class="pdf-info-label">رقم الفاتورة</span>
+                    <span class="pdf-info-value" id="pdf-invoice-number">--</span>
+                </div>
+                <div class="pdf-info-item">
+                    <span class="pdf-info-label">التاريخ</span>
+                    <span class="pdf-info-value" id="pdf-invoice-date">--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PDF Meta Data -->
+        <section class="pdf-meta">
+            <div class="pdf-meta-left">
+                <div class="pdf-meta-item">
+                    <span class="pdf-meta-label">اسم العميل:</span>
+                    <span class="pdf-meta-value" id="pdf-client-name-meta">--</span>
+                </div>
+            </div>
+            <div class="pdf-meta-right">
+                <div class="pdf-meta-item">
+                    <span class="pdf-meta-label">رقم الفاتورة:</span>
+                    <span class="pdf-meta-value" id="pdf-invoice-number-meta">--</span>
+                </div>
+                <div class="pdf-meta-item">
+                    <span class="pdf-meta-label">التاريخ:</span>
+                    <span class="pdf-meta-value" id="pdf-invoice-date-meta">--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PDF Table -->
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th class="pdf-col-no">#</th>
+                    <th class="pdf-col-name">البند</th>
+                    <th class="pdf-col-qty">العدد</th>
+                    <th class="pdf-col-price">السعر</th>
+                    <th class="pdf-col-total">الإجمالي</th>
+                </tr>
+            </thead>
+            <tbody id="pdf-items-list">
+                <!-- Dynamically populated from script.js -->
+            </tbody>
+        </table>
+
+        <!-- PDF Totals - Premium Card Design -->
+        <section class="pdf-totals-premium">
+            <div class="pdf-totals-card">
+                <div class="pdf-totals-row">
+                    <span class="pdf-totals-label">إجمالي البنود</span>
+                    <span class="pdf-totals-value" id="pdf-subtotal">0.00</span>
+                </div>
+                <div class="pdf-totals-row">
+                    <span class="pdf-totals-label">الخصم (<span id="pdf-discount-percent">0</span>%)</span>
+                    <span class="pdf-totals-value" id="pdf-discount-value">0.00</span>
+                </div>
+                <div class="pdf-totals-divider"></div>
+                <div class="pdf-totals-hero">
+                    <span class="pdf-totals-hero-label">الإجمالي الصافي</span>
+                    <span class="pdf-totals-hero-value" id="pdf-net-total">0.00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Premium Footer with JOTUN Logo -->
+        <footer class="pdf-footer-premium">
+            <div class="pdf-footer-divider"></div>
+            <div class="pdf-footer-content">
+                <p class="pdf-footer-message">نشكركم على حسن تعاملكم</p>
+                <div class="pdf-footer-logo-section">
+                    <img src="jotun_logo.png" alt="JOTUN" class="pdf-footer-logo">
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Row Template -->
+    <template id="item-row-template">
+        <div class="item-row">
+            <div class="row-no">1</div>
+            <div class="row-name">
+                <input type="text" class="item-name-input" placeholder="اسم البند">
+            </div>
+            <div class="row-qty">
+                <input type="number" class="item-qty-input" value="1" min="1">
+            </div>
+            <div class="row-price">
+                <input type="number" class="item-price-input" placeholder="0" min="0">
+            </div>
+            <div class="row-total">0.00</div>
+            <div class="row-delete">
+                <button class="btn-delete"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
