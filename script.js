@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     // ==================== LOGIN SYSTEM ====================
     // بيانات تسجيل الدخول (يمكن تغييرها)
-    const VALID_USERNAME = 'jimi@z';
-    const VALID_PASSWORD = '123321xc';
+    const VALID_USERNAME = 'jimi';
+    const VALID_PASSWORD = '123456';
     
     const loginScreen = document.getElementById('login-screen');
     const screenApp = document.getElementById('screen-app');
@@ -75,6 +75,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const subtotalDisplay = document.getElementById('subtotal-display');
     const discountInput = document.getElementById('discount-input');
+    const btnDiscountPercent = document.getElementById('btn-discount-percent');
+    const btnDiscountValue = document.getElementById('btn-discount-value');
+    const shippingInput = document.getElementById('shipping-input');
     const netTotalDisplay = document.getElementById('net-total-display');
 
     const dateDisplay = document.getElementById('invoice-date');
@@ -92,12 +95,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const pdfInvoiceNumber = document.getElementById('pdf-invoice-number');
     const pdfInvoiceDate = document.getElementById('pdf-invoice-date');
     const pdfSubtotal = document.getElementById('pdf-subtotal');
-    const pdfDiscountPercent = document.getElementById('pdf-discount-percent');
+    const pdfDiscountLabel = document.getElementById('pdf-discount-label');
     const pdfDiscountValue = document.getElementById('pdf-discount-value');
+    const pdfShippingRow = document.getElementById('pdf-shipping-row');
+    const pdfShippingValue = document.getElementById('pdf-shipping-value');
     const pdfNetTotal = document.getElementById('pdf-net-total');
 
     // --- State ---
     let itemsCount = 0;
+    let discountType = 'percent'; // 'percent' or 'value'
 
     // --- Initialization ---
     function init() {
@@ -111,6 +117,23 @@ document.addEventListener('DOMContentLoaded', () => {
         // Listeners
         addItemBtn.addEventListener('click', addItem);
         discountInput.addEventListener('input', calculateTotals);
+        shippingInput.addEventListener('input', calculateTotals);
+
+        btnDiscountPercent.addEventListener('click', () => {
+            discountType = 'percent';
+            btnDiscountPercent.classList.add('active');
+            btnDiscountValue.classList.remove('active');
+            discountInput.placeholder = "0";
+            calculateTotals();
+        });
+
+        btnDiscountValue.addEventListener('click', () => {
+            discountType = 'value';
+            btnDiscountValue.classList.add('active');
+            btnDiscountPercent.classList.remove('active');
+            discountInput.placeholder = "0.00";
+            calculateTotals();
+        });
 
         saveBtn.addEventListener('click', saveInvoice);
         historyBtn.addEventListener('click', viewHistory);
@@ -174,9 +197,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         subtotalDisplay.textContent = subtotal.toFixed(2);
 
-        const discountPercent = parseFloat(discountInput.value) || 0;
-        const discountAmount = subtotal * (discountPercent / 100);
-        const netTotal = Math.max(0, subtotal - discountAmount);
+        const discountInputVal = parseFloat(discountInput.value) || 0;
+        const discountAmount = discountType === 'percent' ? subtotal * (discountInputVal / 100) : discountInputVal;
+        const shippingCost = parseFloat(shippingInput.value) || 0;
+        const netTotal = Math.max(0, subtotal - discountAmount + shippingCost);
         netTotalDisplay.textContent = netTotal.toFixed(2);
     }
 
@@ -249,13 +273,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Sync Totals
         const subtotal = parseFloat(subtotalDisplay.textContent) || 0;
-        const discountPercent = parseFloat(discountInput.value) || 0;
-        const discountValue = subtotal * (discountPercent / 100);
+        const discountInputVal = parseFloat(discountInput.value) || 0;
+        const discountValue = discountType === 'percent' ? subtotal * (discountInputVal / 100) : discountInputVal;
+        const shippingCost = parseFloat(shippingInput.value) || 0;
         const netTotal = parseFloat(netTotalDisplay.textContent) || 0;
 
         pdfSubtotal.textContent = subtotal.toFixed(2);
-        pdfDiscountPercent.textContent = discountPercent;
+        
+        if (discountType === 'percent') {
+            pdfDiscountLabel.innerHTML = `الخصم (<span>${discountInputVal}</span>%)`;
+        } else {
+            pdfDiscountLabel.textContent = 'الخصم (ج.م)';
+        }
+        
         pdfDiscountValue.textContent = discountValue.toFixed(2);
+        
+        if (shippingCost > 0) {
+            pdfShippingRow.style.display = 'flex';
+            pdfShippingValue.textContent = shippingCost.toFixed(2);
+        } else {
+            pdfShippingRow.style.display = 'none';
+        }
+
         pdfNetTotal.textContent = netTotal.toFixed(2);
     }
 

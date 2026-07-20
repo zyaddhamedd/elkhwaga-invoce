@@ -484,6 +484,42 @@ main {
     gap: 8px;
 }
 
+/* Discount Toggle Group */
+.discount-label-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.discount-toggle {
+    display: flex;
+    background-color: var(--bg-color, #F4F6F8);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-grey);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: var(--font-family);
+}
+
+.toggle-btn:hover {
+    background-color: #E8EAF6;
+}
+
+.toggle-btn.active {
+    background-color: var(--primary-navy);
+    color: var(--white);
+}
+
 /* Print Handling */
 @media screen {
     .print-container {

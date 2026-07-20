@@ -104,8 +104,18 @@
                     <span class="value" id="subtotal-display">0.00</span>
                 </div>
                 <div class="summary-line">
-                    <span class="label">الخصم (%)</span>
-                    <input type="number" id="discount-input" placeholder="0" class="discount-input" min="0" max="100">
+                    <div class="discount-label-group">
+                        <span class="label">الخصم</span>
+                        <div class="discount-toggle">
+                            <button type="button" id="btn-discount-percent" class="toggle-btn active">%</button>
+                            <button type="button" id="btn-discount-value" class="toggle-btn">ج.م</button>
+                        </div>
+                    </div>
+                    <input type="number" id="discount-input" placeholder="0" class="discount-input" min="0">
+                </div>
+                <div class="summary-line">
+                    <span class="label">تكلفة النقل</span>
+                    <input type="number" id="shipping-input" placeholder="0" class="discount-input" min="0">
                 </div>
                 <div class="divider"></div>
                 <div class="total-line">
@@ -215,8 +225,12 @@
                     <span class="pdf-totals-value" id="pdf-subtotal">0.00</span>
                 </div>
                 <div class="pdf-totals-row">
-                    <span class="pdf-totals-label">الخصم (<span id="pdf-discount-percent">0</span>%)</span>
+                    <span class="pdf-totals-label" id="pdf-discount-label">الخصم</span>
                     <span class="pdf-totals-value" id="pdf-discount-value">0.00</span>
+                </div>
+                <div class="pdf-totals-row" id="pdf-shipping-row" style="display: none;">
+                    <span class="pdf-totals-label">تكلفة النقل</span>
+                    <span class="pdf-totals-value" id="pdf-shipping-value">0.00</span>
                 </div>
                 <div class="pdf-totals-divider"></div>
                 <div class="pdf-totals-hero">
